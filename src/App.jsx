@@ -174,6 +174,13 @@ function App() {
     setDemoModalOpen(true);
   };
 
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    setActiveSection('#home');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const activeGoal = GOAL_MATCHES.find((g) => g.id === activeGoalId) || GOAL_MATCHES[0];
 
   const navLinks = [
@@ -217,7 +224,12 @@ function App() {
       {/* Sticky Navigation */}
       <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
         <div className="container navbar__inner">
-          <a href="#home" className="brand" aria-label="Awari's APEX Spoken English Home">
+          <a
+            href="#home"
+            className="brand"
+            aria-label="Awari's APEX Spoken English Home"
+            onClick={scrollToTop}
+          >
             <ApexLogo />
             <div className="brand__text">
               <span className="brand__name">
@@ -233,7 +245,11 @@ function App() {
                 key={item.href}
                 href={item.href}
                 className={`nav-link ${activeSection === item.href ? 'is-active' : ''}`}
-                onClick={() => setActiveSection(item.href)}
+                onClick={
+                  item.href === '#home'
+                    ? scrollToTop
+                    : () => setActiveSection(item.href)
+                }
               >
                 {item.label}
               </a>
@@ -307,10 +323,14 @@ function App() {
                 href={item.href}
                 tabIndex={mobileMenuOpen ? 0 : -1}
                 className={`mobile-drawer__link ${activeSection === item.href ? 'is-active' : ''}`}
-                onClick={() => {
-                  setActiveSection(item.href);
-                  setMobileMenuOpen(false);
-                }}
+                onClick={
+                  item.href === '#home'
+                    ? scrollToTop
+                    : () => {
+                        setActiveSection(item.href);
+                        setMobileMenuOpen(false);
+                      }
+                }
               >
                 {item.label}
               </a>
@@ -822,7 +842,11 @@ function App() {
           <div className="footer__links">
             <h4>Quick Links</h4>
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href}>
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={link.href === '#home' ? scrollToTop : undefined}
+              >
                 {link.label}
               </a>
             ))}
