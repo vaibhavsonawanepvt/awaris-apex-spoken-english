@@ -263,10 +263,11 @@ function App() {
             <button
               type="button"
               className="mobile-menu-toggle"
-              aria-label="Open navigation menu"
-              onClick={() => setMobileMenuOpen(true)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
             >
-              <MenuIcon size={24} />
+              {mobileMenuOpen ? <CloseIcon size={24} /> : <MenuIcon size={24} />}
             </button>
           </div>
         </div>
