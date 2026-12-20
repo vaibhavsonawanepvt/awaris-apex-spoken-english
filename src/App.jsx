@@ -248,9 +248,10 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp-ghost nav-wa-btn"
+              aria-label="Chat on WhatsApp"
             >
-              <WhatsAppIcon size={17} />
-              WhatsApp
+              <WhatsAppIcon size={18} />
+              <span className="nav-wa-text">WhatsApp</span>
             </a>
             <button
               type="button"
@@ -320,6 +321,18 @@ function App() {
               >
                 Enquire for Admission
               </button>
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+                  "*AWARI'S APEX SPOKEN ENGLISH (SANGAMNER)*\n\nHello *Prof. Awari Sir*,\nI would like to enquire about *Spoken English batches*, *timings* & *admission details*. Thank you!"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp btn-full"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <WhatsAppIcon size={17} />
+                WhatsApp Inquiry
+              </a>
               <a
                 href={`tel:${BUSINESS_INFO.primaryPhone}`}
                 className="btn btn-outline btn-full"

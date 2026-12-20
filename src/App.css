@@ -174,6 +174,16 @@
 }
 
 .nav-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.nav-wa-text {
   display: none;
 }
 
@@ -1809,6 +1819,13 @@
 
   .nav-wa-btn {
     display: inline-flex;
+    width: auto;
+    height: auto;
+    padding: 0.62rem 1rem;
+  }
+
+  .nav-wa-text {
+    display: inline;
   }
 
   .nav-actions .btn-primary {
