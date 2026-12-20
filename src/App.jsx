@@ -274,77 +274,84 @@ function App() {
       </header>
 
       {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
-          <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="mobile-drawer__head">
-              <div className="brand">
-                <ApexLogo />
-                <div className="brand__text">
-                  <span className="brand__name">
-                    Awari&apos;s <span className="brand__apex">APEX</span>
-                  </span>
-                  <span className="brand__sub">Way Towards Success</span>
-                </div>
+      <div
+        className={`mobile-drawer-backdrop ${mobileMenuOpen ? 'is-open' : ''}`}
+        aria-hidden={!mobileMenuOpen}
+        onClick={() => setMobileMenuOpen(false)}
+      >
+        <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
+          <div className="mobile-drawer__head">
+            <div className="brand">
+              <ApexLogo />
+              <div className="brand__text">
+                <span className="brand__name">
+                  Awari&apos;s <span className="brand__apex">APEX</span>
+                </span>
+                <span className="brand__sub">Way Towards Success</span>
               </div>
-              <button
-                type="button"
-                className="icon-close-btn"
-                aria-label="Close navigation menu"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <CloseIcon size={22} />
-              </button>
             </div>
-            <nav className="mobile-drawer__links">
-              {navLinks.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`mobile-drawer__link ${activeSection === item.href ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setActiveSection(item.href);
-                    setMobileMenuOpen(false);
-                  }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <div className="mobile-drawer__cta">
-              <button
-                type="button"
-                className="btn btn-primary btn-full btn-lg"
+            <button
+              type="button"
+              className="icon-close-btn"
+              aria-label="Close navigation menu"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <CloseIcon size={22} />
+            </button>
+          </div>
+          <nav className="mobile-drawer__links">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                className={`mobile-drawer__link ${activeSection === item.href ? 'is-active' : ''}`}
                 onClick={() => {
+                  setActiveSection(item.href);
                   setMobileMenuOpen(false);
-                  setDemoModalOpen(true);
                 }}
               >
-                Enquire for Admission
-              </button>
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
-                  "*AWARI'S APEX SPOKEN ENGLISH (SANGAMNER)*\n\nHello *Prof. Awari Sir*,\nI would like to enquire about *Spoken English batches*, *timings* & *admission details*. Thank you!"
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp btn-full"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <WhatsAppIcon size={17} />
-                WhatsApp Inquiry
+                {item.label}
               </a>
-              <a
-                href={`tel:${BUSINESS_INFO.primaryPhone}`}
-                className="btn btn-outline btn-full"
-              >
-                <PhoneIcon size={17} />
-                Call {BUSINESS_INFO.primaryPhone}
-              </a>
-            </div>
+            ))}
+          </nav>
+          <div className="mobile-drawer__cta">
+            <button
+              type="button"
+              className="btn btn-primary btn-full btn-lg"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setDemoModalOpen(true);
+              }}
+            >
+              Enquire for Admission
+            </button>
+            <a
+              href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+                "*AWARI'S APEX SPOKEN ENGLISH (SANGAMNER)*\n\nHello *Prof. Awari Sir*,\nI would like to enquire about *Spoken English batches*, *timings* & *admission details*. Thank you!"
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-full"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <WhatsAppIcon size={17} />
+              WhatsApp Inquiry
+            </a>
+            <a
+              href={`tel:${BUSINESS_INFO.primaryPhone}`}
+              className="btn btn-outline btn-full"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+            >
+              <PhoneIcon size={17} />
+              Call {BUSINESS_INFO.primaryPhone}
+            </a>
           </div>
         </div>
-      )}
+      </div>
 
       {/* Hero Section */}
       <main>
