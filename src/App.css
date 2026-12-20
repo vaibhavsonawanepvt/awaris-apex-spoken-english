@@ -174,16 +174,6 @@
 }
 
 .nav-wa-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: var(--radius-sm);
-}
-
-.nav-wa-text {
   display: none;
 }
 
@@ -314,8 +304,9 @@
 }
 
 .mobile-drawer {
-  width: min(86vw, 340px);
-  height: 100%;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   background: #ffffff;
   padding: 1.25rem;
   display: flex;
@@ -1822,10 +1813,6 @@
     width: auto;
     height: auto;
     padding: 0.62rem 1rem;
-  }
-
-  .nav-wa-text {
-    display: inline;
   }
 
   .nav-actions .btn-primary {
